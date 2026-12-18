@@ -64,6 +64,7 @@ A 12 V supply feeds the board at **J1** and a resistive heater (up to 100 W, 8.3
 | `docs/gerber_check_*.png` | Gerbers re-rendered by an independent viewer (gerbv) |
 | `fab/heater_driver_v4_GERBERS_for_fab.zip` | **Upload this to the PCB fab** (the same package is also kept unzipped in `fab/heater_driver_v4_GERBERS_for_fab/`) |
 | `bom/heater_driver_v4_BOM.csv`, `bom/heater_driver_v4_CPL_all.csv` | Parts list with part numbers, part positions |
+| `bom/robu_bom_tool_upload.csv` | Part numbers and quantities to upload to the robu.in BOM tool |
 | `heater_driver_v4.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad project (open the `.kicad_pro`) |
 | `HeaterDriver.pretty/`, `fp-lib-table` | The project's own footprint library: the Kelvin-sense footprint for the open-air shunt, `R_Shunt_OAR3_P15.24mm_Kelvin` |
 | `fab/gerbers/` | The raw Gerber and drill plot from KiCad |
