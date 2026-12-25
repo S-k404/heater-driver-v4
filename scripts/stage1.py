@@ -74,10 +74,14 @@ trk([r15a, (r15a[0] + 1.6, r15a[1] + 1.6), (r15a[0] + 1.6, 40.3), (46.4, 40.3), 
 r16p, = P('R16', '1')
 trk([r16p, (r16p[0] + 1.3, r16p[1] + 1.5), (f1o[0][0], r16p[1] + 1.5)], 0.6, '+12V', (F,))
 
+def set_pour_ban(z, ban):
+    # KiCad 9 renamed SetDoNotAllowCopperPour to SetDoNotAllowZoneFills
+    getattr(z, 'SetDoNotAllowZoneFills', getattr(z, 'SetDoNotAllowCopperPour', None))(ban)
+
 # ---- isolation band: no copper of any kind (both layers) ----
 def rule_area(pts, name):
     z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName(name)
-    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True)
+    z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); set_pour_ban(z, True)
     z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
     ls = pcbnew.LSET(); ls.AddLayer(F); ls.AddLayer(B); z.SetLayerSet(ls)
     ol = z.Outline(); ol.NewOutline()
@@ -87,7 +91,7 @@ ISO = [(10.0, -0.5), (13.0, -0.5), (13.0, 20.0), (-0.5, 20.0), (-0.5, 17.0), (10
 rule_area(ISO, 'ISOLATION_BARRIER')
 # keep signal tracks off the bottom-layer drain copper (J2 HEAT- -> Q1 drain)
 z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName('HEATN_BOTTOM_KEEPOUT')
-z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(False)
+z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); set_pour_ban(z, False)
 z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
 ls = pcbnew.LSET(); ls.AddLayer(B); z.SetLayerSet(ls)
 ol = z.Outline(); ol.NewOutline()

@@ -2,10 +2,11 @@ import sys, uuid, math, copy, json
 sys.path.insert(0, '.')
 from sexp import parse, dump, find, find1, Sym
 from design import PARTS, CONN, POWER_NETS
+from kicad_paths import lib_dir
 
 OUT = sys.argv[1]
 PROJ = 'heater_driver_v4'
-SYMDIR = '/usr/share/kicad/symbols/'
+SYMDIR = lib_dir('symbols')
 U = lambda: str(uuid.uuid5(uuid.NAMESPACE_URL, 'hd3/' + str(next(_ctr))))
 import itertools; _ctr = itertools.count()
 ROOT = U()

@@ -1,9 +1,10 @@
 import pcbnew, sys, json, re
 sys.path.insert(0, '.')
 from design import PARTS, CONN, POWER_NETS
+from kicad_paths import lib_dir
 def KNET(n):
     return n if n in POWER_NETS else '/' + n
-FPDIR = '/usr/share/kicad/footprints/'
+FPDIR = lib_dir('footprints')
 import os
 PRJ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')) + '/'
 mm = pcbnew.FromMM
@@ -38,7 +39,9 @@ def build(board, place):
         f = load_fp(fpid)
         f.SetReference(ref); f.SetValue(value)
         f.SetPath(pcbnew.KIID_PATH('/' + uu[ref]))
-        f.SetField('MPN', mpn); f.GetFieldByName('MPN').SetVisible(False)
+        f.SetField('MPN', mpn)
+        # KiCad 10 dropped GetFieldByName; GetField takes the name there
+        getattr(f, 'GetFieldByName', f.GetField)('MPN').SetVisible(False)
         x, y, rot, side = (place[ref] + ('F',))[:4]
         board.Add(f)
         f.SetPosition(V(x, y))

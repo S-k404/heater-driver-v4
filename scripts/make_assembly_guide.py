@@ -143,7 +143,7 @@ for ref, f in fps.items():
     pos = f.GetPosition()
     x, y = u(pos.x) - OX, H - (u(pos.y) - OY)       # Y measured up from the bottom edge
     val = f.GetValue()
-    mpn = f.GetFieldText('MPN') if f.HasFieldByName('MPN') else ''
+    mpn = f.GetFieldText('MPN') if getattr(f, 'HasFieldByName', getattr(f, 'HasField', None))('MPN') else ''  # KiCad 10: HasField
     fpn = pkg(str(f.GetFPID().GetLibItemName()))
     st, stname = step(ref)
     rows.append(dict(ref=ref, val=val, mpn=mpn, fp=fpn, x=x, y=y, rot=f.GetOrientationDegrees() % 360,
